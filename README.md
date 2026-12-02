@@ -59,7 +59,7 @@ Ayrıca sistem, **MCP (Model Context Protocol)** sunucusu aracılığıyla yapay
 
 ## 3. Veritabanı Modeli (ER Diyagramı)
 
-![ER Diyagramı](screenshots/er-diagram.png)
+![ER Diyagramı](/er-diagram.png)
 
 ### 📊 Tablolar ve İlişkiler
 
