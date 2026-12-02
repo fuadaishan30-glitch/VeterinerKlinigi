@@ -466,7 +466,7 @@ dotnet run
 
 ### 8.3 Varsayılan Admin Girişi
 
-- **E-posta**: `ogrencinumarasi@sakarya.edu.tr`
+- **E-posta**: `G201210562@sakarya.edu.tr`
 - **Şifre**: `sau`
 
 ---
