@@ -1,0 +1,49 @@
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    padding-bottom: 20px;
+    background-color: #f8f9fa;
+}
+
+.card {
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    }
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+table {
+    background-color: white;
+}
+
+footer {
+    background-color: #f8f9fa;
+}
+
+.btn-sm {
+    margin: 1px;
+}
+
+.alert {
+    border-radius: 8px;
+}
+
+/* Bootstrap override: turuncu primary rengi */
+.bg-primary {
+    background-color: #1e7e34 !important;
+}

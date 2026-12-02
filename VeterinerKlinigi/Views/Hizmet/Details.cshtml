@@ -1,0 +1,22 @@
+@model VeterinerKlinigi.Models.Hizmet
+@{
+    ViewData["Title"] = "Hizmet Detayý";
+}
+<h2>Hizmet Detayý</h2>
+<dl class="row">
+    <dt class="col-sm-3">Hizmet Adý</dt>
+    <dd class="col-sm-9">@Model.Ad</dd>
+    <dt class="col-sm-3">Süre</dt>
+    <dd class="col-sm-9">@Model.SureDakika dakika</dd>
+    <dt class="col-sm-3">Ücret</dt>
+    <dd class="col-sm-9">@Model.Ucret.ToString("C")</dd>
+    <dt class="col-sm-3">Klinik</dt>
+    <dd class="col-sm-9">@Model.Klinik?.Ad</dd>
+</dl>
+<div class="mt-3">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+    }
+    <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+</div>

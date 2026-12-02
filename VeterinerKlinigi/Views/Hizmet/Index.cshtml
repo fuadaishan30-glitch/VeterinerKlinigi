@@ -1,0 +1,49 @@
+@model List<VeterinerKlinigi.Models.Hizmet>
+@{
+    ViewData["Title"] = "Hizmetler";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Hizmetler</h2>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-success">+ Yeni Hizmet</a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz hizmet eklenmemiþ.</div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Hizmet Adý</th>
+                <th>Süre (dk)</th>
+                <th>Ücret</th>
+                <th>Klinik</th>
+                <th class="text-end">Ýþlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var h in Model)
+            {
+                <tr>
+                    <td>@h.Ad</td>
+                    <td>@h.SureDakika</td>
+                    <td>@h.Ucret.ToString("C")</td>
+                    <td>@h.Klinik?.Ad</td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@h.Id" class="btn btn-sm btn-info">Detay</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@h.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                            <a asp-action="Delete" asp-route-id="@h.Id" class="btn btn-sm btn-danger">Sil</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

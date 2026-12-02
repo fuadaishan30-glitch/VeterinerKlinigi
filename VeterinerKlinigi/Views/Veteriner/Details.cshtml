@@ -1,0 +1,41 @@
+@model VeterinerKlinigi.Models.Veteriner
+@{
+    ViewData["Title"] = "Veteriner Detayý";
+}
+<h2>Veteriner Detayý</h2>
+<dl class="row">
+    <dt class="col-sm-3">Ad Soyad</dt>
+    <dd class="col-sm-9">@Model.AdSoyad</dd>
+    <dt class="col-sm-3">Uzmanlýk</dt>
+    <dd class="col-sm-9">@Model.Uzmanlik</dd>
+    <dt class="col-sm-3">Klinik</dt>
+    <dd class="col-sm-9">@Model.Klinik?.Ad</dd>
+</dl>
+
+@if (Model.Uygunluklar != null && Model.Uygunluklar.Any())
+{
+    <h4 class="mt-4">Çalýþma Saatleri</h4>
+    <table class="table table-sm table-bordered">
+        <thead class="table-secondary">
+            <tr><th>Gün</th><th>Baþlangýç</th><th>Bitiþ</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model.Uygunluklar)
+            {
+                <tr>
+                    <td>@u.Gun</td>
+                    <td>@u.BaslangicSaati.ToString(@"hh\:mm")</td>
+                    <td>@u.BitisSaati.ToString(@"hh\:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="mt-3">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Düzenle</a>
+    }
+    <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+</div>

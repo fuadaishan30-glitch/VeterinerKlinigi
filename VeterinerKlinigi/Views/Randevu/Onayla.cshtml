@@ -1,0 +1,18 @@
+﻿@model VeterinerKlinigi.Models.Randevu
+@{
+    ViewData["Title"] = "Randevu Onayla";
+}
+<h2>Randevuyu Onayla</h2>
+<div class="alert alert-success">
+    <p><strong>Hayvan:</strong> @Model.Hayvan?.Ad</p>
+    <p><strong>Veteriner:</strong> @Model.Veteriner?.AdSoyad</p>
+    <p><strong>Hizmet:</strong> @Model.Hizmet?.Ad</p>
+    <p><strong>Tarih/Saat:</strong> @Model.TarihSaat.ToString("dd.MM.yyyy HH:mm")</p>
+    <p><strong>Ücret:</strong> @Model.Ucret.ToString("C")</p>
+</div>
+<form asp-action="Onayla" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-success">✅ Evet, Onayla</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

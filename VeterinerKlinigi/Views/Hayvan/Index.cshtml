@@ -1,0 +1,36 @@
+﻿@model List<VeterinerKlinigi.Models.Hayvan>
+@{
+    ViewData["Title"] = "Hayvanlarım";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Hayvanlarım</h2>
+    <a asp-action="Create" class="btn btn-success">+ Yeni Hayvan Ekle</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz kayıtlı hayvanınız yok. Yeni bir hayvan ekleyin!</div>
+}
+else
+{
+    <div class="row">
+        @foreach (var h in Model)
+        {
+            <div class="col-md-4">
+                <div class="card p-3 h-100">
+                    <h5>🐾 @h.Ad</h5>
+                    <p class="mb-1"><strong>Tür:</strong> @h.Tur</p>
+                    <p class="mb-1"><strong>Irk:</strong> @h.Irk</p>
+                    <p class="mb-1"><strong>Kilo:</strong> @h.Kilo kg</p>
+                    <p class="mb-2"><strong>Doğum:</strong> @h.DogumTarihi.ToString("dd.MM.yyyy")</p>
+                    <div class="mt-auto">
+                        <a asp-action="Details" asp-route-id="@h.Id" class="btn btn-sm btn-info">Detay</a>
+                        <a asp-controller="AsiKaydi" asp-action="Index" asp-route-hayvanId="@h.Id" class="btn btn-sm btn-primary">Aşılar</a>
+                        <a asp-action="Edit" asp-route-id="@h.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@h.Id" class="btn btn-sm btn-danger">Sil</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,26 @@
+@model VeterinerKlinigi.Models.AsiKaydi
+@{
+    ViewData["Title"] = "Aþý Düzenle";
+}
+<h2>Aþý Kaydý Düzenle</h2>
+<form asp-action="Edit" method="post" class="col-md-6">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="HayvanId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="AsiAdi" class="form-label"></label>
+        <input asp-for="AsiAdi" class="form-control" />
+        <span asp-validation-for="AsiAdi" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="YapilmaTarihi" class="form-label"></label>
+        <input asp-for="YapilmaTarihi" type="date" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="SonrakiDozTarihi" class="form-label"></label>
+        <input asp-for="SonrakiDozTarihi" type="date" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Güncelle</button>
+    <a asp-action="Index" asp-route-hayvanId="@Model.HayvanId" class="btn btn-secondary">Ýptal</a>
+</form>

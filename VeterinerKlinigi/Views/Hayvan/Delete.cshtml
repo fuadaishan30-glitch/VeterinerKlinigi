@@ -1,0 +1,22 @@
+@model VeterinerKlinigi.Models.Hayvan
+@{
+    ViewData["Title"] = "Hayvan Sil";
+}
+<h2 class="text-danger">Hayvan Sil</h2>
+<div class="alert alert-warning">
+    <strong>@Model.Ad adlý hayvaný silmek istediðinizden emin misiniz?</strong>
+</div>
+<dl class="row">
+    <dt class="col-sm-3">Ad</dt>
+    <dd class="col-sm-9">@Model.Ad</dd>
+    <dt class="col-sm-3">Tür</dt>
+    <dd class="col-sm-9">@Model.Tur</dd>
+    <dt class="col-sm-3">Irk</dt>
+    <dd class="col-sm-9">@Model.Irk</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Ýptal</a>
+</form>

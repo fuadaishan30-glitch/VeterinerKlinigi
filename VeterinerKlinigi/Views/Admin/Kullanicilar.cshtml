@@ -1,0 +1,38 @@
+﻿@model List<VeterinerKlinigi.Models.Kullanici>
+@{
+    ViewData["Title"] = "Kullanıcılar";
+}
+<h2>👥 Sistem Kullanıcıları</h2>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Kayıtlı kullanıcı yok.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>E-posta</th>
+                <th>Ad Soyad</th>
+                <th>Telefon</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int i = 1;
+            }
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@i</td>
+                    <td>@u.Email</td>
+                    <td>@u.AdSoyad</td>
+                    <td>@u.PhoneNumber</td>
+                </tr>
+                i++;
+            }
+        </tbody>
+    </table>
+}
+<a asp-action="Index" class="btn btn-secondary">← Panele Dön</a>

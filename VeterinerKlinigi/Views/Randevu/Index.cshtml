@@ -1,0 +1,80 @@
+@model List<VeterinerKlinigi.Models.Randevu>
+@{
+    ViewData["Title"] = "Randevular";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Randevular</h2>
+    @if (User.IsInRole("Uye"))
+    {
+        <a asp-action="Olustur" class="btn btn-success">+ Yeni Randevu</a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz randevu bulunmuyor.</div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Tarih / Saat</th>
+                <th>Hayvan</th>
+                <th>Veteriner</th>
+                <th>Hizmet</th>
+                <th>Ücret</th>
+                <th>Durum</th>
+                <th class="text-end">Ýþlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.TarihSaat.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@r.Hayvan?.Ad</td>
+                    <td>@r.Veteriner?.AdSoyad</td>
+                    <td>@r.Hizmet?.Ad</td>
+                    <td>@r.Ucret.ToString("C")</td>
+                    <td>
+                        @switch (r.Durum)
+                        {
+                            case VeterinerKlinigi.Enums.RandevuDurumu.Bekliyor:
+                                <span class="badge bg-warning text-dark">Bekliyor</span>
+                                break;
+                            case VeterinerKlinigi.Enums.RandevuDurumu.Onaylandi:
+                                <span class="badge bg-success">Onaylandý</span>
+                                break;
+                            case VeterinerKlinigi.Enums.RandevuDurumu.Reddedildi:
+                                <span class="badge bg-danger">Reddedildi</span>
+                                break;
+                            case VeterinerKlinigi.Enums.RandevuDurumu.Tamamlandi:
+                                <span class="badge bg-info">Tamamlandý</span>
+                                break;
+                        }
+                    </td>
+                    <td class="text-end">
+                        <a asp-action="Detay" asp-route-id="@r.Id" class="btn btn-sm btn-info">Detay</a>
+                        @if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+                        {
+                            if (r.Durum == VeterinerKlinigi.Enums.RandevuDurumu.Bekliyor)
+                            {
+                                <form asp-action="Onayla" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                                </form>
+                                <form asp-action="Reddet" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger">Reddet</button>
+                                </form>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

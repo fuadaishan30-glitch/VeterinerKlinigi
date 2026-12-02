@@ -1,0 +1,91 @@
+@model VeterinerKlinigi.Models.ViewModels.RandevuOlusturViewModel
+@{
+    ViewData["Title"] = "Randevu Al";
+}
+<h2>Yeni Randevu Oluþtur</h2>
+<form asp-action="Olustur" method="post" class="col-md-6">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Hayvan</label>
+        <select asp-for="HayvanId" asp-items="Model.Hayvanlar" class="form-select">
+            <option value="">-- Hayvan Seçin --</option>
+        </select>
+        <span asp-validation-for="HayvanId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Hizmet</label>
+        <select asp-for="HizmetId" asp-items="Model.Hizmetler" class="form-select" id="hizmet">
+            <option value="">-- Hizmet Seçin --</option>
+        </select>
+        <span asp-validation-for="HizmetId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Veteriner</label>
+        <select asp-for="VeterinerId" asp-items="Model.Veterinerler" class="form-select" id="veteriner">
+            <option value="">-- Veteriner Seçin --</option>
+        </select>
+        <span asp-validation-for="VeterinerId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Tarih" class="form-label"></label>
+        <input asp-for="Tarih" type="date" class="form-control" id="tarih" />
+        <span asp-validation-for="Tarih" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Saat" class="form-label">Saat</label>
+        <select asp-for="Saat" class="form-select" id="saat">
+            <option value="">-- Önce veteriner, hizmet ve tarih seçin --</option>
+        </select>
+        <span asp-validation-for="Saat" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Randevu Oluþtur</button>
+    <a asp-action="Index" class="btn btn-secondary">Ýptal</a>
+</form>
+
+@section Scripts {
+    <script>
+        function saatleriYukle() {
+            var v = document.getElementById('veteriner').value;
+            var h = document.getElementById('hizmet').value;
+            var t = document.getElementById('tarih').value;
+
+            var sel = document.getElementById('saat');
+            sel.innerHTML = '<option value="">Yükleniyor...</option>';
+
+            if (!v || !h || !t) {
+                sel.innerHTML = '<option value="">-- Önce veteriner, hizmet ve tarih seçin --</option>';
+                return;
+            }
+
+            fetch(`/Randevu/UygunSaatler?veterinerId=${v}&hizmetId=${h}&tarih=${t}`)
+                .then(r => r.json())
+                .then(saatler => {
+                    sel.innerHTML = '';
+                    if (saatler.length === 0) {
+                        sel.innerHTML = '<option value="">Bu tarihte uygun saat yok</option>';
+                        return;
+                    }
+                    saatler.forEach(s => {
+                        var opt = document.createElement('option');
+                        opt.value = s;
+                        opt.text = s;
+                        sel.appendChild(opt);
+                    });
+                })
+                .catch(err => {
+                    sel.innerHTML = '<option value="">Hata oluþtu</option>';
+                });
+        }
+
+        document.getElementById('veteriner').addEventListener('change', saatleriYukle);
+        document.getElementById('hizmet').addEventListener('change', saatleriYukle);
+        document.getElementById('tarih').addEventListener('change', saatleriYukle);
+    </script>
+}

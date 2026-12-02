@@ -1,0 +1,18 @@
+﻿@model VeterinerKlinigi.Models.Randevu
+@{
+    ViewData["Title"] = "Randevu Reddet";
+}
+<h2>Randevuyu Reddet</h2>
+<div class="alert alert-danger">
+    <p><strong>Hayvan:</strong> @Model.Hayvan?.Ad</p>
+    <p><strong>Veteriner:</strong> @Model.Veteriner?.AdSoyad</p>
+    <p><strong>Hizmet:</strong> @Model.Hizmet?.Ad</p>
+    <p><strong>Tarih/Saat:</strong> @Model.TarihSaat.ToString("dd.MM.yyyy HH:mm")</p>
+</div>
+<p>Bu randevuyu reddetmek istediğinizden emin misiniz?</p>
+<form asp-action="Reddet" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">❌ Evet, Reddet</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

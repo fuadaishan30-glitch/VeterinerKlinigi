@@ -1,0 +1,39 @@
+﻿@model List<VeterinerKlinigi.Models.Veteriner>
+@{
+    ViewData["Title"] = "Veterinerler";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Veteriner Hekimler</h2>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-success">+ Yeni Veteriner</a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz veteriner eklenmemiş.</div>
+}
+else
+{
+    <div class="row">
+        @foreach (var v in Model)
+        {
+            <div class="col-md-4">
+                <div class="card p-3 h-100">
+                    <h5>👨‍⚕️ @v.AdSoyad</h5>
+                    <p class="mb-1"><strong>Uzmanlık:</strong> @v.Uzmanlik</p>
+                    <p class="mb-2"><strong>Klinik:</strong> @v.Klinik?.Ad</p>
+                    <div class="mt-auto">
+                        <a asp-action="Details" asp-route-id="@v.Id" class="btn btn-sm btn-info">Detay</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                            <a asp-action="Delete" asp-route-id="@v.Id" class="btn btn-sm btn-danger">Sil</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

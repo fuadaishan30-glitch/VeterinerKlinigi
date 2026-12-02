@@ -1,0 +1,21 @@
+@model VeterinerKlinigi.Models.AsiKaydi
+@{
+    ViewData["Title"] = "Aþý Sil";
+}
+<h2 class="text-danger">Aþý Kaydý Sil</h2>
+<div class="alert alert-warning">
+    <strong>Bu aþý kaydýný silmek istediðinizden emin misiniz?</strong>
+</div>
+<dl class="row">
+    <dt class="col-sm-3">Aþý Adý</dt>
+    <dd class="col-sm-9">@Model.AsiAdi</dd>
+    <dt class="col-sm-3">Yapýlma Tarihi</dt>
+    <dd class="col-sm-9">@Model.YapilmaTarihi.ToString("dd.MM.yyyy")</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.Id" />
+    <input type="hidden" name="hayvanId" value="@Model.HayvanId" />
+    <button type="submit" class="btn btn-danger">Evet, Sil</button>
+    <a asp-action="Index" asp-route-hayvanId="@Model.HayvanId" class="btn btn-secondary">Ýptal</a>
+</form>

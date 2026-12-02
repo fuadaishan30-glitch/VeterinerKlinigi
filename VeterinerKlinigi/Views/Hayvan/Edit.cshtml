@@ -1,0 +1,34 @@
+@model VeterinerKlinigi.Models.Hayvan
+@{
+    ViewData["Title"] = "Hayvan Düzenle";
+}
+<h2>Hayvan Düzenle</h2>
+<form asp-action="Edit" method="post" class="col-md-6">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="HayvanSahibiId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Ad" class="form-label"></label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Tur" class="form-label"></label>
+        <select asp-for="Tur" asp-items="Html.GetEnumSelectList<VeterinerKlinigi.Enums.HayvanTuru>()" class="form-select"></select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Irk" class="form-label"></label>
+        <input asp-for="Irk" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="DogumTarihi" class="form-label"></label>
+        <input asp-for="DogumTarihi" type="date" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Kilo" class="form-label"></label>
+        <input asp-for="Kilo" type="number" step="0.1" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Güncelle</button>
+    <a asp-action="Index" class="btn btn-secondary">Ýptal</a>
+</form>

@@ -1,0 +1,34 @@
+@model VeterinerKlinigi.Models.Veteriner
+@{
+    ViewData["Title"] = "Veteriner Düzenle";
+}
+<h2>Veteriner Düzenle</h2>
+<form asp-action="Edit" method="post" class="col-md-6">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Ad" class="form-label"></label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Soyad" class="form-label"></label>
+        <input asp-for="Soyad" class="form-control" />
+        <span asp-validation-for="Soyad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Uzmanlik" class="form-label"></label>
+        <input asp-for="Uzmanlik" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="KlinikId" class="form-label">Klinik ID</label>
+        <input asp-for="KlinikId" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="KullaniciId" class="form-label">Kullanýcý ID</label>
+        <input asp-for="KullaniciId" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Güncelle</button>
+    <a asp-action="Index" class="btn btn-secondary">Ýptal</a>
+</form>
