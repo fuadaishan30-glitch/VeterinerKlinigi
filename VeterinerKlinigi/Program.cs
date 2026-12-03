@@ -69,3 +69,6 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
+
+// Veteriner Kliniði - Ana Program Dosyasý
+// Son güncelleme: 2026-12-00
