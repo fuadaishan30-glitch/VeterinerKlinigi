@@ -7,4 +7,4 @@ namespace VeterinerKlinigi.Enums
         Kus = 2,
         Egzotik = 3
     }
-}
+} 

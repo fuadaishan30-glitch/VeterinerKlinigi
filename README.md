@@ -1,4 +1,4 @@
-# 🐾 Veteriner Kliniği Randevu ve Hasta Takip Sistemi
+   # 🐾 Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
 ---
 
@@ -12,7 +12,7 @@
 | **Ders Grubu** | G |
 | **GitHub** | [https://github.com/fuadaishan30-glitch/VeterinerKlinigi](https://github.com/fuadaishan30-glitch/VeterinerKlinigi) |
 
----
+--- 
 
 ## 1. Proje Tanıtımı
 
