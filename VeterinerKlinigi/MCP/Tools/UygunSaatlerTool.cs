@@ -23,4 +23,4 @@ namespace VeterinerKlinigi.MCP.Tools
             return $"Uygun saatler: {string.Join(", ", saatler)}";
         }
     }
-}
+}   

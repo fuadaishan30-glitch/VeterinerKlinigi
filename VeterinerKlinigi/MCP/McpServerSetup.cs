@@ -6,4 +6,4 @@ namespace VeterinerKlinigi.MCP
     {
         // Kullaným: builder.Services.AddMcpServer().WithTools<...>();
     }
-}
+}  

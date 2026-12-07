@@ -31,7 +31,7 @@ namespace VeterinerKlinigi.MCP.Tools
 
             if (!DateTime.TryParse(tarihSaat, out var dt))
                 return "Geçersiz tarih/saat formatý. Örnek: 2026-12-01 14:30";
-
+             
             var randevu = new Randevu
             {
                 HayvanId = hayvan.Id,
