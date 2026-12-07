@@ -33,4 +33,4 @@ namespace VeterinerKlinigi.Models
 
         public string AdSoyad => $"{Ad} {Soyad}";
     }
-}
+} 

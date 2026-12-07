@@ -26,4 +26,4 @@ namespace VeterinerKlinigi.Models
 
         public List<Hayvan> Hayvanlar { get; set; } = new();
     }
-}
+}  

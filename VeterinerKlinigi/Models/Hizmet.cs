@@ -25,4 +25,4 @@ namespace VeterinerKlinigi.Models
 
         public List<Randevu> Randevular { get; set; } = new();
     }
-}
+}  

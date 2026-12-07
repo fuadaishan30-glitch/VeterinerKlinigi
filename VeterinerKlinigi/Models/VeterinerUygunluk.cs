@@ -19,4 +19,4 @@ namespace VeterinerKlinigi.Models
         [Display(Name = "Bitiþ Saati")]
         public TimeSpan BitisSaati { get; set; } = new TimeSpan(17, 0, 0);
     }
-}
+} 

@@ -28,4 +28,4 @@ namespace VeterinerKlinigi.Models
         public List<Hizmet> Hizmetler { get; set; } = new();
         public List<Veteriner> Veterinerler { get; set; } = new();
     }
-}
+}  

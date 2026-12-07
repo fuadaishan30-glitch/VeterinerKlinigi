@@ -6,4 +6,4 @@ namespace VeterinerKlinigi.Models
     {
         public string AdSoyad { get; set; } = string.Empty;
     }
-}
+} 

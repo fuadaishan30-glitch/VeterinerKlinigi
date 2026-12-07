@@ -34,4 +34,4 @@ namespace VeterinerKlinigi.Models
 
         public DateTime OlusturmaTarihi { get; set; } = DateTime.Now;
     }
-}
+} 
